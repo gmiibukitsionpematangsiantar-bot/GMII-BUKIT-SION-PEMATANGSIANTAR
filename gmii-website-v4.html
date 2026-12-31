@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GMII Bukit Sion Pematangsiantar - Gereja Misi Injili Indonesia</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        gmii: {
+                            purple: '#4C2A85',
+                            dark: '#2D1654',
+                            light: '#F8F6FC',
+                            gold: '#D4AF37',
+                            goldLight: '#F3D58D',
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['Cinzel', 'serif'],
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .hero-bg {
+            background: linear-gradient(135deg, rgba(45, 22, 84, 0.92), rgba(76, 42, 133, 0.85)),
+                        url('https://images.unsplash.com/photo-1438232992991-995b7058bbb3?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-800 bg-white antialiased">
+
+    <!-- Navbar -->
+    <nav class="fixed w-full z-40 bg-gmii-dark/95 backdrop-blur-md border-b border-gmii-gold/30 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo & Nama Gereja -->
+                <a href="#beranda" class="flex items-center space-x-3">
+                    <div class="w-11 h-11 rounded-full border-2 border-gmii-gold bg-gmii-purple flex items-center justify-center overflow-hidden shadow-lg shrink-0">
+                        <img src="logo-gmii.jpeg" alt="Logo GMII" class="w-full h-full object-cover">
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-serif font-bold text-white text-base sm:text-lg tracking-wide leading-tight">GMII BUKIT SION</span>
+                        <span class="text-[10px] sm:text-xs text-gmii-goldLight tracking-widest uppercase">Pematangsiantar</span>
+                    </div>
+                </a>
+
+                <!-- Menu Desktop -->
+                <div class="hidden md:flex items-center space-x-6">
+                    <a href="#beranda" class="text-sm font-medium text-gray-200 hover:text-gmii-goldLight transition">Beranda</a>
+                    <a href="#visi-misi" class="text-sm font-medium text-gray-200 hover:text-gmii-goldLight transition">Visi & Misi</a>
+                    <a href="#tiang-rohani" class="text-sm font-medium text-gray-200 hover:text-gmii-goldLight transition">5 Tiang Rohani</a>
+                    <a href="#sejarah" class="text-sm font-medium text-gray-200 hover:text-gmii-goldLight transition">Sejarah</a>
+                    <a href="#jadwal" class="text-sm font-medium text-gray-200 hover:text-gmii-goldLight transition">Jadwal Ibadah</a>
+                    <a href="#warta" class="text-sm font-medium text-gray-200 hover:text-gmii-goldLight transition">Warta & Arsip</a>
+                    <a href="#kontak" class="px-5 py-2.5 rounded-full bg-gmii-gold text-gmii-dark font-semibold text-sm hover:bg-gmii-goldLight transition shadow-md">
+                        Hubungi Kami
+                    </a>
+                </div>
+
+                <!-- Tombol Hamburger Mobile -->
+                <button id="mobile-menu-btn" type="button" class="md:hidden text-white hover:text-gmii-goldLight focus:outline-none" aria-label="Buka Menu">
+                    <i data-lucide="menu" class="w-7 h-7"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menu Mobile -->
+        <div id="mobile-menu" class="hidden md:hidden bg-gmii-dark border-t border-gmii-gold/20 px-4 pt-2 pb-6 space-y-2">
+            <a href="#beranda" class="block px-3 py-2 rounded-md text-gray-200 hover:bg-gmii-purple hover:text-gmii-goldLight">Beranda</a>
+            <a href="#visi-misi" class="block px-3 py-2 rounded-md text-gray-200 hover:bg-gmii-purple hover:text-gmii-goldLight">Visi & Misi</a>
+            <a href="#tiang-rohani" class="block px-3 py-2 rounded-md text-gray-200 hover:bg-gmii-purple hover:text-gmii-goldLight">5 Tiang Rohani</a>
+            <a href="#sejarah" class="block px-3 py-2 rounded-md text-gray-200 hover:bg-gmii-purple hover:text-gmii-goldLight">Sejarah</a>
+            <a href="#jadwal" class="block px-3 py-2 rounded-md text-gray-200 hover:bg-gmii-purple hover:text-gmii-goldLight">Jadwal Ibadah</a>
+            <a href="#warta" class="block px-3 py-2 rounded-md text-gray-200 hover:bg-gmii-purple hover:text-gmii-goldLight">Warta & Arsip</a>
+            <a href="#kontak" class="block px-3 py-2 mt-2 text-center rounded-full bg-gmii-gold text-gmii-dark font-semibold">Hubungi Kami</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="beranda" class="hero-bg min-h-screen flex items-center justify-center pt-20 text-center px-4">
+        <div class="max-w-4xl mx-auto py-16">
+            <div class="inline-block px-4 py-1.5 rounded-full border border-gmii-gold/50 bg-gmii-dark/50 text-gmii-goldLight text-xs sm:text-sm font-medium tracking-widest uppercase mb-6">
+                Selamat Datang di
+            </div>
+            <h1 class="font-serif text-3xl sm:text-5xl md:text-6xl font-bold text-white leading-tight mb-4">
+                Gereja Misi Injili Indonesia
+            </h1>
+            <p class="font-serif text-lg sm:text-2xl text-gmii-goldLight mb-8 tracking-wide">
+                Bukit Sion — Pematangsiantar
+            </p>
+            <div class="max-w-2xl mx-auto bg-white/10 backdrop-blur-sm border border-gmii-gold/30 rounded-2xl p-6 mb-10">
+                <p class="text-white/95 italic text-base sm:text-lg leading-relaxed mb-2">
+                    "Karena tidak ada seorang pun yang dapat meletakkan dasar lain dari pada dasar yang telah diletakkan, yaitu Yesus Kristus."
+                </p>
+                <span class="text-gmii-gold font-semibold text-sm tracking-widest uppercase">— 1 Korintus 3:11 —</span>
+            </div>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="#jadwal" class="px-8 py-3.5 rounded-full bg-gmii-gold text-gmii-dark font-bold hover:bg-gmii-goldLight transition shadow-lg transform hover:-translate-y-0.5">
+                    Lihat Jadwal Ibadah
+                </a>
+                <a href="#warta" class="px-8 py-3.5 rounded-full border-2 border-white text-white font-semibold hover:bg-white hover:text-gmii-dark transition">
+                    Warta & Arsip
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Visi & Misi -->
+    <section id="visi-misi" class="py-20 bg-white px-4">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-14">
+                <span class="text-gmii-gold font-semibold text-sm tracking-widest uppercase">Panggilan Kami</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-gmii-dark mt-2">Visi & Misi</h2>
+                <div class="w-20 h-1 bg-gmii-gold mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <div class="bg-gmii-light border-t-4 border-gmii-gold rounded-2xl p-8 sm:p-10 text-center shadow-sm mb-12 max-w-4xl mx-auto">
+                <h3 class="text-gmii-purple font-bold uppercase tracking-widest text-sm mb-3">Visi</h3>
+                <p class="font-serif text-2xl sm:text-3xl font-bold text-gmii-dark">
+                    “Gereja yang Misioner dan Apostolik.”
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="bg-white border border-purple-100 rounded-2xl p-7 shadow-sm hover:shadow-md transition">
+                    <div class="w-12 h-12 rounded-xl bg-gmii-purple text-gmii-goldLight font-serif font-bold text-xl flex items-center justify-center mb-5">1</div>
+                    <p class="text-gray-700 leading-relaxed font-medium">
+                        Menggembalakan Jemaat menjadi murid Kristus yang setia.
+                    </p>
+                </div>
+                <div class="bg-white border border-purple-100 rounded-2xl p-7 shadow-sm hover:shadow-md transition">
+                    <div class="w-12 h-12 rounded-xl bg-gmii-purple text-gmii-goldLight font-serif font-bold text-xl flex items-center justify-center mb-5">2</div>
+                    <p class="text-gray-700 leading-relaxed font-medium">
+                        Menatakembangkan potensi Gereja-gereja lokal untuk mendukung Pengutusan Misionaris.
+                    </p>
+                </div>
+                <div class="bg-white border border-purple-100 rounded-2xl p-7 shadow-sm hover:shadow-md transition">
+                    <div class="w-12 h-12 rounded-xl bg-gmii-purple text-gmii-goldLight font-serif font-bold text-xl flex items-center justify-center mb-5">3</div>
+                    <p class="text-gray-700 leading-relaxed font-medium">
+                        Menggembalakan jemaat untuk membawa damai di Indonesia dan suku-suku bangsa di dunia.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5 Tiang Rohani -->
+    <section id="tiang-rohani" class="py-20 bg-gmii-light px-4">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-14">
+                <span class="text-gmii-gold font-semibold text-sm tracking-widest uppercase">Fondasi Kehidupan Jemaat</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-gmii-dark mt-2">5 Tiang Rohani</h2>
+                <div class="w-20 h-1 bg-gmii-gold mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-5">
+                <div class="bg-white rounded-2xl p-6 text-center shadow-sm border-b-4 border-gmii-purple hover:-translate-y-1 transition">
+                    <span class="font-serif text-gmii-gold font-bold text-xl block mb-2">I</span>
+                    <h3 class="font-bold text-gmii-dark text-lg">Kasih</h3>
+                </div>
+                <div class="bg-white rounded-2xl p-6 text-center shadow-sm border-b-4 border-gmii-purple hover:-translate-y-1 transition">
+                    <span class="font-serif text-gmii-gold font-bold text-xl block mb-2">II</span>
+                    <h3 class="font-bold text-gmii-dark text-lg">Iman</h3>
+                </div>
+                <div class="bg-white rounded-2xl p-6 text-center shadow-sm border-b-4 border-gmii-purple hover:-translate-y-1 transition">
+                    <span class="font-serif text-gmii-gold font-bold text-xl block mb-2">III</span>
+                    <h3 class="font-bold text-gmii-dark text-lg">Persekutuan</h3>
+                </div>
+                <div class="bg-white rounded-2xl p-6 text-center shadow-sm border-b-4 border-gmii-purple hover:-translate-y-1 transition">
+                    <span class="font-serif text-gmii-gold font-bold text-xl block mb-2">IV</span>
+                    <h3 class="font-bold text-gmii-dark text-lg">Kesucian Hidup</h3>
+                </div>
+                <div class="bg-white rounded-2xl p-6 text-center shadow-sm border-b-4 border-gmii-purple hover:-translate-y-1 transition col-span-2 sm:col-span-1">
+                    <span class="font-serif text-gmii-gold font-bold text-xl block mb-2">V</span>
+                    <h3 class="font-bold text-gmii-dark text-lg">Pengorbanan</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sejarah Singkat GMII -->
+    <section id="sejarah" class="py-20 bg-white px-4">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-14">
+                <span class="text-gmii-gold font-semibold text-sm tracking-widest uppercase">Perjalanan Iman</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-gmii-dark mt-2">Sejarah Singkat GMII</h2>
+                <div class="w-20 h-1 bg-gmii-gold mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <div class="relative border-l-2 border-gmii-gold/60 ml-4 sm:ml-6 space-y-8 pb-4">
+                <div class="relative pl-8">
+                    <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-gmii-purple border-2 border-gmii-gold"></span>
+                    <span class="text-sm font-bold text-gmii-gold uppercase tracking-wider">30 November 1984</span>
+                    <h3 class="text-lg font-bold text-gmii-dark mt-1">Berdirinya GPII di Kalimantan Barat</h3>
+                    <p class="text-gray-600 text-sm sm:text-base mt-1 leading-relaxed">
+                        Menindaklanjuti Surat Edaran Bimas Kristen (11 Juni 1984), wakil jemaat hasil pelayanan YPPII bersama dosen dan mahasiswa I-3 Batu mengukuhkan Gereja Pekabaran Injil Indonesia (GPII) di Sei Sawak, Sintang (Akta No. 59, 11 Februari 1985).
+                    </p>
+                </div>
+
+                <div class="relative pl-8">
+                    <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-gmii-purple border-2 border-gmii-gold"></span>
+                    <span class="text-sm font-bold text-gmii-gold uppercase tracking-wider">1987</span>
+                    <h3 class="text-lg font-bold text-gmii-dark mt-1">Persidangan Sinode I & Penyesuaian Asas</h3>
+                    <p class="text-gray-600 text-sm sm:text-base mt-1 leading-relaxed">
+                        Penyesuaian asas Pancasila serta hasil Sidang Sinode I di Cisarua, Bogor (31 Oktober 1987) yang memindahkan kantor pusat Sinode GPII ke Jakarta.
+                    </p>
+                </div>
+
+                <div class="relative pl-8">
+                    <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-gmii-purple border-2 border-gmii-gold"></span>
+                    <span class="text-sm font-bold text-gmii-gold uppercase tracking-wider">26 – 30 April 1992</span>
+                    <h3 class="text-lg font-bold text-gmii-dark mt-1">Persidangan Sinode II GPII</h3>
+                    <p class="text-gray-600 text-sm sm:text-base mt-1 leading-relaxed">
+                        Diadakan di Caringin, Bogor, Jawa Barat. Pada persidangan ini terjadi dinamika yang kemudian membagi kepengurusan menjadi dua Sinode.
+                    </p>
+                </div>
+
+                <div class="relative pl-8">
+                    <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-gmii-purple border-2 border-gmii-gold"></span>
+                    <span class="text-sm font-bold text-gmii-gold uppercase tracking-wider">6 – 8 Mei 1993</span>
+                    <h3 class="text-lg font-bold text-gmii-dark mt-1">Perubahan Nama Menjadi GMII</h3>
+                    <p class="text-gray-600 text-sm sm:text-base mt-1 leading-relaxed">
+                        Pada Sidang Sinode Khusus di Anjungan, Kalimantan Barat, Sinode pimpinan Pdt. DR. Petrus Octavianus menetapkan pergantian nama menjadi <strong>Gereja Misi Injili Indonesia (GMII)</strong> (Akta No. 170, 25 Mei 1993; terdaftar pada Dirjen Bimas Kristen Protestan SK No. 56 Tahun 1995).
+                    </p>
+                </div>
+
+                <div class="relative pl-8">
+                    <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-gmii-purple border-2 border-gmii-gold"></span>
+                    <span class="text-sm font-bold text-gmii-gold uppercase tracking-wider">2000 – 2015</span>
+                    <h3 class="text-lg font-bold text-gmii-dark mt-1">Persidangan Sinode II s/d V GMII</h3>
+                    <p class="text-gray-600 text-sm sm:text-base mt-1 leading-relaxed">
+                        Pembaruan Tata Dasar dan Tata Rumah Tangga secara berkala setiap 5 tahun, termasuk keputusan bersejarah Sidang Sinode IV (2010) di Cisarua, Bogor mengenai kemandirian GMII.
+                    </p>
+                </div>
+
+                <div class="relative pl-8">
+                    <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-gmii-purple border-2 border-gmii-gold"></span>
+                    <span class="text-sm font-bold text-gmii-gold uppercase tracking-wider">9 – 11 Maret 2021</span>
+                    <h3 class="text-lg font-bold text-gmii-dark mt-1">Persidangan Sinode VI GMII (Virtual)</h3>
+                    <p class="text-gray-600 text-sm sm:text-base mt-1 leading-relaxed">
+                        Untuk pertama kalinya diselenggarakan secara daring/online bersama seluruh jemaat GMII se-Indonesia akibat pandemi Covid-19.
+                    </p>
+                </div>
+            </div>
+
+            <div class="text-center mt-10">
+                <button type="button" onclick="openModal()" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gmii-purple text-white font-semibold hover:bg-gmii-dark transition shadow-md">
+                    <i data-lucide="book-open" class="w-5 h-5 text-gmii-goldLight"></i>
+                    Baca Mukadimah GMII Lengkap
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Jadwal Ibadah -->
+    <section id="jadwal" class="py-20 bg-gmii-light px-4">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-14">
+                <span class="text-gmii-gold font-semibold text-sm tracking-widest uppercase">Mari Beribadah Bersama</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-gmii-dark mt-2">Jadwal Ibadah</h2>
+                <div class="w-20 h-1 bg-gmii-gold mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <div class="bg-gradient-to-r from-gmii-dark to-gmii-purple rounded-2xl p-8 text-white shadow-lg mb-8 border border-gmii-gold/30">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-white/15 pb-5 mb-6">
+                    <div>
+                        <span class="text-gmii-goldLight text-xs font-bold uppercase tracking-widest">Hari Minggu</span>
+                        <h3 class="font-serif text-2xl sm:text-3xl font-bold mt-1">Ibadah Minggu</h3>
+                    </div>
+                    <div class="inline-flex items-center gap-2 bg-gmii-gold text-gmii-dark px-5 py-2 rounded-full font-bold text-sm w-fit">
+                        <i data-lucide="clock" class="w-4 h-4"></i>
+                        08.00 – 10.00 WIB
+                    </div>
+                </div>
+                <div class="grid sm:grid-cols-3 gap-4">
+                    <div class="bg-white/10 backdrop-blur-sm rounded-xl p-4">
+                        <h4 class="font-bold text-gmii-goldLight text-lg">Ibadah Raya</h4>
+                        <p class="text-sm text-gray-200 mt-1">Ibadah umum bagi seluruh jemaat.</p>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur-sm rounded-xl p-4">
+                        <h4 class="font-bold text-gmii-goldLight text-lg">Sekolah Minggu</h4>
+                        <p class="text-sm text-gray-200 mt-1">Persekutuan & pembinaan iman anak.</p>
+                    </div>
+                    <div class="bg-white/10 backdrop-blur-sm rounded-xl p-4">
+                        <h4 class="font-bold text-gmii-goldLight text-lg">Ibadah Remaja</h4>
+                        <p class="text-sm text-gray-200 mt-1">Persekutuan generasi remaja.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="bg-white rounded-2xl p-6 shadow-sm border-t-4 border-gmii-purple hover:shadow-md transition">
+                    <span class="text-xs font-bold uppercase tracking-wider text-gmii-gold">Selasa</span>
+                    <h4 class="font-bold text-gmii-dark text-xl mt-1">Persekutuan Kaum Bapak</h4>
+                    <p class="flex items-center gap-2 text-gray-600 text-sm mt-3">
+                        <i data-lucide="clock" class="w-4 h-4 text-gmii-purple"></i>
+                        19.00 WIB – Selesai
+                    </p>
+                </div>
+
+                <div class="bg-white rounded-2xl p-6 shadow-sm border-t-4 border-gmii-purple hover:shadow-md transition">
+                    <span class="text-xs font-bold uppercase tracking-wider text-gmii-gold">Rabu</span>
+                    <h4 class="font-bold text-gmii-dark text-xl mt-1">Kebaktian Rumah Tangga</h4>
+                    <p class="flex items-center gap-2 text-gray-600 text-sm mt-3">
+                        <i data-lucide="clock" class="w-4 h-4 text-gmii-purple"></i>
+                        19.00 – 20.30 WIB
+                    </p>
+                </div>
+
+                <div class="bg-white rounded-2xl p-6 shadow-sm border-t-4 border-gmii-purple hover:shadow-md transition">
+                    <span class="text-xs font-bold uppercase tracking-wider text-gmii-gold">Kamis</span>
+                    <h4 class="font-bold text-gmii-dark text-xl mt-1">Persekutuan Kaum Perempuan</h4>
+                    <p class="flex items-center gap-2 text-gray-600 text-sm mt-3">
+                        <i data-lucide="clock" class="w-4 h-4 text-gmii-purple"></i>
+                        17.30 WIB – Selesai
+                    </p>
+                </div>
+
+                <div class="bg-white rounded-2xl p-6 shadow-sm border-t-4 border-gmii-purple hover:shadow-md transition">
+                    <span class="text-xs font-bold uppercase tracking-wider text-gmii-gold">Jumat</span>
+                    <h4 class="font-bold text-gmii-dark text-xl mt-1">Usia Indah</h4>
+                    <p class="flex items-center gap-2 text-gray-600 text-sm mt-3">
+                        <i data-lucide="clock" class="w-4 h-4 text-gmii-purple"></i>
+                        16.00 – 17.30 WIB
+                    </p>
+                </div>
+
+                <div class="bg-white rounded-2xl p-6 shadow-sm border-t-4 border-gmii-purple hover:shadow-md transition sm:col-span-2 lg:col-span-1">
+                    <span class="text-xs font-bold uppercase tracking-wider text-gmii-gold">Sabtu</span>
+                    <h4 class="font-bold text-gmii-dark text-xl mt-1">Persekutuan Pemuda</h4>
+                    <p class="flex items-center gap-2 text-gray-600 text-sm mt-3">
+                        <i data-lucide="clock" class="w-4 h-4 text-gmii-purple"></i>
+                        18.00 – 19.00 WIB
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Warta & Arsip Mingguan (Full Width, Database Supabase) -->
+    <section id="warta" class="py-20 bg-white w-full px-4 sm:px-8 lg:px-12">
+        <div class="w-full max-w-7xl mx-auto">
+            <div class="text-center mb-12">
+                <span class="text-gmii-gold font-semibold text-sm tracking-widest uppercase">Informasi & Dokumentasi</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-gmii-dark mt-2">Warta & Arsip Gereja</h2>
+                <div class="w-20 h-1 bg-gmii-gold mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <!-- Filter Bulan -->
+            <div class="flex flex-wrap justify-center gap-2 mb-10" id="filter-arsip">
+                <button type="button" data-bulan="semua" class="filter-btn px-4 py-2 rounded-full text-sm font-semibold bg-gmii-purple text-white transition">Semua</button>
+                <button type="button" data-bulan="2026-12" class="filter-btn px-4 py-2 rounded-full text-sm font-semibold bg-gmii-light text-gmii-dark hover:bg-purple-100 transition">Desember 2026</button>
+                <button type="button" data-bulan="2027-01" class="filter-btn px-4 py-2 rounded-full text-sm font-semibold bg-gmii-light text-gmii-dark hover:bg-purple-100 transition">Januari 2027</button>
+            </div>
+
+            <!-- Daftar Kartu Warta -->
+            <div id="daftar-warta" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 w-full"></div>
+        </div>
+    </section>
+
+    <!-- Footer & Kontak -->
+    <footer id="kontak" class="bg-gmii-dark text-white pt-16 pb-8 px-4 border-t-4 border-gmii-gold">
+        <div class="max-w-6xl mx-auto grid md:grid-cols-2 lg:grid-cols-3 gap-10 pb-12 border-b border-white/15">
+            <!-- Info Gereja -->
+            <div>
+                <h3 class="font-serif text-xl font-bold text-gmii-goldLight mb-3">GMII Bukit Sion</h3>
+                <p class="text-gray-300 text-sm leading-relaxed mb-4">
+                    Gereja Misi Injili Indonesia — Bukit Sion Pematangsiantar. Bersama bertumbuh di atas satu dasar, yaitu Yesus Kristus (1 Korintus 3:11).
+                </p>
+                <div class="flex items-start gap-2.5 text-sm text-gray-200">
+                    <i data-lucide="map-pin" class="w-5 h-5 text-gmii-gold shrink-0 mt-0.5"></i>
+                    <span>Jalan Ahmad Yani No. 206, Pematangsiantar, Sumatera Utara</span>
+                </div>
+            </div>
+
+            <!-- Kontak & Medsos -->
+            <div>
+                <h3 class="font-serif text-lg font-bold text-gmii-goldLight mb-4">Media Sosial</h3>
+                <ul class="space-y-3 text-sm text-gray-300">
+                    <li>
+                        <a href="https://web.facebook.com/gmii.bukitsion.pematangsiantar" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 hover:text-gmii-goldLight transition">
+                            <svg class="w-4 h-4 text-gmii-gold shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M13.5 22v-8.2h2.8l.4-3.2h-3.2V8.5c0-.9.3-1.6 1.6-1.6h1.7V4c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.4H7.4v3.2h2.8V22h3.3z"/>
+                            </svg>
+                            <span>Gmii BukitSion Pematangsiantar</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://www.instagram.com/gmii_bukit_sion_ps/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 hover:text-gmii-goldLight transition">
+                            <svg class="w-4 h-4 text-gmii-gold shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                                <rect x="2.5" y="2.5" width="19" height="19" rx="5"/>
+                                <circle cx="12" cy="12" r="4"/>
+                                <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
+                            </svg>
+                            <span>@gmii_bukit_sion_ps</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://youtube.com/@gmiibukitsionpematangsiantar" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 hover:text-gmii-goldLight transition">
+                            <svg class="w-4 h-4 text-gmii-gold shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/>
+                            </svg>
+                            <span>GMII BUKIT SION PEMATANGSIANTAR</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Peta Lokasi -->
+            <div class="md:col-span-2 lg:col-span-1">
+                <h3 class="font-serif text-lg font-bold text-gmii-goldLight mb-4">Lokasi Gereja</h3>
+                <div class="w-full h-44 rounded-xl overflow-hidden border border-gmii-gold/30 bg-gmii-purple/40">
+                    <iframe
+                        class="w-full h-full border-0"
+                        loading="lazy"
+                        allowfullscreen
+                        src="https://maps.google.com/maps?q=Jalan+Ahmad+Yani+No+206+Pematangsiantar&t=&z=15&ie=UTF8&iwloc=&output=embed">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+
+        <div class="text-center text-gray-400 text-xs sm:text-sm pt-6">
+            &copy; <span id="year"></span> Gereja Misi Injili Indonesia (GMII) Bukit Sion Pematangsiantar. Tuhan Yesus Memberkati.
+        </div>
+    </footer>
+
+    <!-- Modal Preview PDF (Baca Langsung di Web) -->
+    <div id="modal-pdf" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm items-center justify-center p-3 sm:p-6">
+        <div class="bg-white w-full max-w-5xl h-[90vh] rounded-2xl overflow-hidden shadow-2xl flex flex-col">
+            <div class="flex flex-wrap items-center justify-between gap-2 px-4 sm:px-5 py-3 bg-gmii-dark text-white">
+                <h3 id="modal-pdf-judul" class="font-serif text-sm sm:text-lg font-bold truncate max-w-full sm:max-w-xl">Warta Gereja</h3>
+                <div class="flex items-center gap-2">
+                    <a id="modal-pdf-download" href="#" download class="px-3 py-1.5 rounded-full bg-gmii-gold text-gmii-dark text-xs font-bold hover:opacity-90 transition">
+                        Unduh PDF
+                    </a>
+                    <a id="modal-pdf-tab" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex px-3 py-1.5 rounded-full border border-white/30 text-white text-xs font-semibold hover:bg-white/10 transition">
+                        Buka Tab Baru
+                    </a>
+                    <button id="modal-pdf-tutup" type="button" class="px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-bold transition" aria-label="Tutup">
+                        ✕ Tutup
+                    </button>
+                </div>
+            </div>
+            <iframe id="modal-pdf-frame" src="" class="w-full flex-1 border-0 bg-gray-100" title="Pratinjau Warta PDF"></iframe>
+        </div>
+    </div>
+
+    <!-- Modal Mukadimah Lengkap -->
+    <div id="mukadimah-modal" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-3xl w-full max-h-[85vh] flex flex-col shadow-2xl overflow-hidden">
+            <div class="bg-gmii-dark px-6 py-4 flex justify-between items-center border-b-2 border-gmii-gold">
+                <h3 class="font-serif text-lg sm:text-xl font-bold text-gmii-goldLight">Mukadimah GMII</h3>
+                <button type="button" onclick="closeModal()" class="text-white hover:text-gmii-goldLight" aria-label="Tutup Mukadimah">
+                    <i data-lucide="x" class="w-6 h-6"></i>
+                </button>
+            </div>
+            <div class="p-6 overflow-y-auto text-gray-700 text-sm sm:text-base leading-relaxed space-y-4">
+                <p class="font-semibold text-gmii-dark">
+                    Gereja Misi Injili Indonesia (GMII) — Bukit Sion Pematangsiantar
+                </p>
+                <p>
+                    GMII adalah gereja yang bersifat Protestan, Injili, misioner, dan apostolik, yang mengakui Allah Tritunggal (Bapa, Anak, dan Roh Kudus), Yesus Kristus sebagai Tuhan, Juruselamat, dan Kepala Gereja, serta Alkitab sebagai Firman Allah yang berotoritas.
+                </p>
+                <p>
+                    Dengan dasar 1 Korintus 3:11, GMII terpanggil melaksanakan Amanat Agung Tuhan Yesus Kristus melalui pemberitaan Injil, penggembalaan jemaat, pengutusan misionaris, serta pelayanan kasih bagi Indonesia dan bangsa-bangsa.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        if (window.lucide) lucide.createIcons();
+
+        const yearEl = document.getElementById('year');
+        if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        if (mobileBtn && mobileMenu) {
+            mobileBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+            mobileMenu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+            });
+        }
+
+        // Modal Mukadimah
+        const mukadimahModal = document.getElementById('mukadimah-modal');
+        function openModal() {
+            if (!mukadimahModal) return;
+            mukadimahModal.classList.remove('hidden');
+            mukadimahModal.classList.add('flex');
+            document.body.classList.add('overflow-hidden');
+        }
+        function closeModal() {
+            if (!mukadimahModal) return;
+            mukadimahModal.classList.add('hidden');
+            mukadimahModal.classList.remove('flex');
+            document.body.classList.remove('overflow-hidden');
+        }
+        if (mukadimahModal) {
+            mukadimahModal.addEventListener('click', (e) => {
+                if (e.target === mukadimahModal) closeModal();
+            });
+        }
+
+        // Konfigurasi Database Supabase (Ganti dengan milik project kamu)
+       const SUPABASE_URL = "https://ygtiizykmdzhnlzftwlt.supabase.co";
+        const SUPABASE_ANON_KEY = "sb_publishable_J9-NDhz81pBwwerqHnL9-w_CiALo1Nb";
+
+        let arsipWarta = [];
+
+        const containerWarta = document.getElementById('daftar-warta');
+        const filterBtns = document.querySelectorAll('.filter-btn');
+
+        // Modal Preview PDF
+        const modalPdf = document.getElementById('modal-pdf');
+        const modalJudul = document.getElementById('modal-pdf-judul');
+        const modalFrame = document.getElementById('modal-pdf-frame');
+        const modalDownload = document.getElementById('modal-pdf-download');
+        const modalTab = document.getElementById('modal-pdf-tab');
+        const modalTutup = document.getElementById('modal-pdf-tutup');
+
+        function bukaPdf(url, judul) {
+            if (!modalPdf || !modalFrame) return;
+            modalJudul.textContent = judul;
+            modalFrame.src = url;
+            if (modalDownload) modalDownload.href = url;
+            if (modalTab) modalTab.href = url;
+            modalPdf.classList.remove('hidden');
+            modalPdf.classList.add('flex');
+            document.body.classList.add('overflow-hidden');
+        }
+
+        function tutupPdf() {
+            if (!modalPdf || !modalFrame) return;
+            modalPdf.classList.add('hidden');
+            modalPdf.classList.remove('flex');
+            modalFrame.src = '';
+            document.body.classList.remove('overflow-hidden');
+        }
+
+        if (modalTutup) modalTutup.addEventListener('click', tutupPdf);
+        if (modalPdf) {
+            modalPdf.addEventListener('click', (e) => {
+                if (e.target === modalPdf) tutupPdf();
+            });
+        }
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                if (modalPdf && !modalPdf.classList.contains('hidden')) tutupPdf();
+                if (mukadimahModal && !mukadimahModal.classList.contains('hidden')) closeModal();
+            }
+        });
+
+        function renderWarta(filterBulan = 'semua') {
+            if (!containerWarta) return;
+            const hasil = filterBulan === 'semua'
+                ? arsipWarta
+                : arsipWarta.filter(item => item.bulan === filterBulan);
+
+            containerWarta.innerHTML = hasil.length
+                ? hasil.map(item => `
+                    <article class="bg-gmii-light rounded-2xl p-6 border-t-4 ${item.terbaru ? 'border-gmii-gold shadow-md' : 'border-gmii-purple shadow-sm'} flex flex-col justify-between h-full">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-3">
+                                <span class="text-xs font-bold uppercase tracking-wider text-gmii-purple">${item.tanggal}</span>
+                                ${item.terbaru ? `<span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-gmii-gold text-gmii-dark uppercase">Terbaru</span>` : ''}
+                            </div>
+                            <h3 class="font-serif text-xl font-bold text-gmii-dark mb-2">${item.judul}</h3>
+                            <p class="text-gray-600 text-sm leading-relaxed mb-5">${item.ringkasan}</p>
+                        </div>
+                        <div class="flex flex-wrap gap-2 pt-3 border-t border-purple-200/60">
+                            ${item.pdf ? `
+                                <button type="button" data-pdf="${item.pdf}" data-judul="${item.judul}" class="btn-baca-pdf inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-gmii-purple text-white text-xs font-semibold hover:bg-gmii-dark transition">
+                                    Baca Warta
+                                </button>
+                                <a href="${item.pdf}" download class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-gmii-purple text-gmii-purple text-xs font-semibold hover:bg-gmii-purple hover:text-white transition">
+                                    Unduh PDF
+                                </a>
+                            ` : ''}
+                            ${item.albumFoto ? `
+                                <a href="${item.albumFoto}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-gmii-gold text-gmii-dark text-xs font-semibold hover:bg-gmii-gold transition">
+                                    Lihat Foto
+                                </a>
+                            ` : ''}
+                        </div>
+                    </article>
+                `).join('')
+                : `<p class="col-span-full text-center text-gray-500 py-8">Belum ada arsip warta untuk bulan ini.</p>`;
+
+            document.querySelectorAll('.btn-baca-pdf').forEach(btn => {
+                btn.addEventListener('click', () => bukaPdf(btn.dataset.pdf, btn.dataset.judul));
+            });
+        }
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => {
+                    b.classList.remove('bg-gmii-purple', 'text-white');
+                    b.classList.add('bg-gmii-light', 'text-gmii-dark');
+                });
+                btn.classList.remove('bg-gmii-light', 'text-gmii-dark');
+                btn.classList.add('bg-gmii-purple', 'text-white');
+                renderWarta(btn.dataset.bulan);
+            });
+        });
+
+        async function ambilWartaDariDatabase() {
+            if (!containerWarta) return;
+
+            if (SUPABASE_URL.includes("PROJECT-KAMU") || SUPABASE_ANON_KEY.includes("ANON_KEY_KAMU")) {
+                containerWarta.innerHTML = `<p class="col-span-full text-center text-amber-700 bg-amber-50 border border-amber-200 rounded-xl py-6 px-4 text-sm">Isi dulu <strong>SUPABASE_URL</strong> dan <strong>SUPABASE_ANON_KEY</strong> di bagian script <code>index.html</code>.</p>`;
+                return;
+            }
+
+            containerWarta.innerHTML = `<p class="col-span-full text-center text-gray-500 py-8">Memuat arsip warta...</p>`;
+
+            try {
+                const res = await fetch(
+                    `${SUPABASE_URL}/rest/v1/warta?select=*&order=created_at.desc`,
+                    {
+                        headers: {
+                            apikey: SUPABASE_ANON_KEY,
+                            Authorization: `Bearer ${SUPABASE_ANON_KEY}`
+                        }
+                    }
+                );
+                if (!res.ok) throw new Error("Gagal mengambil data warta");
+
+                const rows = await res.json();
+                arsipWarta = rows.map(r => ({
+                    tanggal: r.tanggal,
+                    bulan: r.bulan,
+                    judul: r.judul,
+                    ringkasan: r.ringkasan,
+                    pdf: r.pdf_url,
+                    albumFoto: r.album_foto || "",
+                    terbaru: Boolean(r.terbaru)
+                }));
+
+                renderWarta("semua");
+            } catch (err) {
+                console.error(err);
+                containerWarta.innerHTML = `<p class="col-span-full text-center text-red-600 py-8">Belum bisa memuat warta dari database.</p>`;
+            }
+        }
+
+        ambilWartaDariDatabase();
+    </script>
+</body>
+</html>
